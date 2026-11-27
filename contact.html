@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <title>Contact — Tom DUBOIS--LAZAR</title>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="titre">Tom DUBOIS--LAZAR</a>
+        <nav aria-label="Navigation principale">
+            <a href="index.html">Accueil</a>
+            <a href="cv.html">CV</a>
+            <a href="veille.html">Veille</a>
+            <a href="contact.html" class="contact actif" aria-current="page">Contact</a>
+        </nav>
+    </header>
+
+    <main class="presentation page-contact">
+        <h1>Contact</h1>
+        <div class="contact-contenu">
+            <section class="coordonnees">
+                <h2>Mes coordonnées</h2>
+                <address>
+                    <p><strong>E-mail</strong><br>
+                        <a href="mailto:tom.dubois-lazar@ltpdampierre.fr">tom.dubois-lazar@ltpdampierre.fr</a>
+                    </p>
+                    <p><strong>Téléphone</strong><br>
+                        +33 6 40 79 98 28
+                    </p>
+                </address>
+            </section>
+
+            <section>
+                <h2>M’écrire</h2>
+                <form class="formulaire-contact" action="https://formsubmit.co/tom.dubois-lazar@ltpdampierre.fr" method="post">
+                    <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio">
+                    <div>
+                        <label for="nom">Nom</label>
+                        <input id="nom" name="nom" autocomplete="family-name" required>
+                    </div>
+                    <div>
+                        <label for="prenom">Prénom</label>
+                        <input id="prenom" name="prenom" autocomplete="given-name" required>
+                    </div>
+                    <div class="champ-large">
+                        <label for="mail">E-mail</label>
+                        <input type="email" id="mail" name="email" autocomplete="email" pattern="[^@]+@[^@.]+(?:\.[^@.]+)+" aria-describedby="aide-mail" required>
+                        <small id="aide-mail">Format attendu : nom@exemple.fr</small>
+                    </div>
+                    <div class="champ-large">
+                        <label for="objet">Objet</label>
+                        <input id="objet" name="objet" required>
+                    </div>
+                    <div class="champ-large">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button class="bouton champ-large" type="submit">Envoyer le message</button>
+                    <p class="champ-large" id="contact-serveur" hidden>Pour envoyer un message avec le formulaire, ouvre cette page avec Live Server dans VS Code ou depuis le site hébergé. Tu peux aussi <a href="mailto:tom.dubois-lazar@ltpdampierre.fr">m’écrire directement par e-mail</a>.</p>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        if (window.location.protocol === 'file:') {
+            const formulaireContact = document.querySelector('.formulaire-contact');
+            document.querySelector('#contact-serveur').hidden = false;
+            formulaireContact.querySelector('button[type="submit"]').disabled = true;
+
+            formulaireContact.addEventListener('submit', (evenement) => {
+                evenement.preventDefault();
+            });
+        }
+    </script>
+</body>
+</html>
